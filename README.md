@@ -35,13 +35,31 @@ or discard and wait for a better combination that may never come.
 
 ## Optimal play
 
-You choose what "optimal" means:
+There is no single best move: it depends on what you are playing for. The
+solver has three goals, and for each one it computes the exact optimal policy
+over every possible deck order.
 
 | Goal | Flag | Maximises |
 |---|---|---|
 | Highest average score | `--goal average` (default) | E[score] |
 | Highest chance of reaching 400 | `--goal reach [--target 400]` | P(score >= target) |
 | Highest expected chest value | `--goal chest --bronze B --silver S --gold G` | E[value of chest earned] |
+
+**Average score.** Every point counts the same, so this goal maximises the
+mean final score over many games. Use it when you care about long-run
+results or highscores rather than a specific chest. It reaches the best
+possible average, 328.6 points.
+
+**Reach a target.** Only crossing the line matters: 399 is worth the same as
+0, and 400 the same as 500. It maximises the probability of finishing at or
+above `--target` (400 by default, the Gold chest). It accepts a slightly lower
+average for more Gold chests: 12.3% instead of 10.1%.
+
+**Chest value.** Each chest is worth what you say it is: pass the value of a
+Bronze, Silver and Gold chest (in Yang, or any unit, as only the ratios
+matter). It maximises the expected value of the chest you earn, so it weighs
+the safe Silver against the riskier Gold using your prices. With values
+1 / 3 / 10 it gets Silver or better in 76.9% of games.
 
 ## Quick start
 
