@@ -28,7 +28,7 @@ see [Image credits](#image-credits)).
 
 <table>
   <tr>
-    <td align="center"><img src="assets/table-deal.png" alt="Okey table before the deal" width="260"></td>
+    <td align="center"><img src="assets/table-empty.png" alt="Empty Okey table" width="260"></td>
     <td align="center"><img src="assets/table-dealt.png" alt="Five cards dealt onto the table" width="260"></td>
     <td align="center"><img src="assets/success.png" alt="Success: a combination scores 100 points" width="260"></td>
   </tr>
