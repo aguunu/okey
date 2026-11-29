@@ -1,0 +1,23 @@
+[package]
+name = "okey"
+version = "0.1.0"
+edition = "2024"
+description = "Simulator, baselines and exact optimal solver for the Metin2 Okey card game"
+license = "MIT"
+
+[workspace]
+members = ["gui"]
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+rand = { version = "0.8", features = ["small_rng"] }
+rayon = "1"
+
+[features]
+# Per-phase timing of the exact solver (diagnostics; adds a little overhead).
+phase-timing = []
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"

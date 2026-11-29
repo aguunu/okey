@@ -1,0 +1,16 @@
+[package]
+name = "okey-gui"
+version = "0.1.0"
+edition = "2024"
+description = "Desktop advisor for the Metin2 Okey card game (gpui)"
+license = "MIT"
+
+[[bin]]
+name = "okey-gui"
+path = "src/main.rs"
+
+[dependencies]
+okey = { path = ".." }
+# runtime_shaders: compile Metal shaders at startup, so no full Xcode is needed.
+gpui = { version = "0.2.2", features = ["runtime_shaders"] }
+rand = { version = "0.8", features = ["small_rng"] }
