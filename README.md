@@ -3,35 +3,78 @@
 Simulator, baseline strategies and an exact optimal solver for the
 [Metin2 Okey card game](https://en-wiki.metin2.gameforge.com/index.php/Okey_Card_Game).
 
-## The game
+## The problem
 
-<p align="center">
-  <img src="https://en-wiki.metin2.gameforge.com/images/b/b5/Okey_Card_Game_Event_Summer_UI.png" alt="Okey Card Game window in Metin2 (summer edition)">
-  <br>
-  <sub>The in-game Okey window. Image: <a href="https://en-wiki.metin2.gameforge.com/index.php/Okey_Card_Game">Metin2 wiki</a>.</sub>
-</p>
+Okey is a game of chance with decisions: each turn you see 5 cards and must
+choose between playing a combination now or discarding and hoping for a
+better one. The cards you will draw next are random, so a move can only be
+judged by what it leads to on average over every possible deck order. Finding
+the best move means looking ahead through all of them, which is far too many
+to work out by hand, and a lot even for a computer.
 
-Okey is a single-player card game from a recurring Metin2 event. A game costs
-30,000 Yang and one Okey Card Set, and uses a deck of 24 cards: numbers 1-8 in
-red, yellow and blue.
+### Game rules
 
-Clicking the deck deals 5 cards onto the table. Each turn you either:
+Okey is a single-player card game from a recurring Metin2 event (screenshots:
+see [Image credits](#image-credits)).
 
-- **play** 3 table cards that form a combination, scoring its points, or
-- **discard** one table card (right-click) when nothing useful is there.
+- The deck has **24 cards**: numbers 1-8 in red, yellow and blue, one of each.
+- **5 cards** are dealt onto the table.
+- Each turn you either **play** 3 table cards that form a combination and score
+  its points, or **discard** one table card. Played and discarded cards are
+  gone for good.
+- After each move the table refills from the deck.
+- The game ends when all 24 cards are used, and the final score decides the
+  reward chest.
 
-The table refills from the deck, and the game ends when all 24 cards are used.
+<table>
+  <tr>
+    <td align="center"><img src="assets/table-deal.png" alt="Okey table before the deal" width="260"></td>
+    <td align="center"><img src="assets/table-dealt.png" alt="Five cards dealt onto the table" width="260"></td>
+    <td align="center"><img src="assets/success.png" alt="Success: a combination scores 100 points" width="260"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>The table: 5 card slots on top, the combination area in the centre, the deck and score below.</sub></td>
+    <td align="center"><sub>5 cards dealt, 19 left in the deck.</sub></td>
+    <td align="center"><sub>A combination scores: a run in one colour, +100.</sub></td>
+  </tr>
+</table>
+
+#### Combinations
 
 | Combination | Example | Points |
-|---|---|---|
-| Same number, three colours | R4 Y4 B4 | 20 (1s) to 90 (8s) |
-| Run, one colour | Y3 Y4 Y5 | 50 (1-2-3) to 100 (6-7-8) |
-| Run, mixed colours | B3 Y4 Y5 | 10 (1-2-3) to 60 (6-7-8) |
+|---|:---:|---|
+| Same number, three colours | <img src="assets/cards/R4.png" alt="R4" height="40"> <img src="assets/cards/Y4.png" alt="Y4" height="40"> <img src="assets/cards/B4.png" alt="B4" height="40"> | 20 (1s) to 90 (8s) |
+| Run, one colour | <img src="assets/cards/Y3.png" alt="Y3" height="40"> <img src="assets/cards/Y4.png" alt="Y4" height="40"> <img src="assets/cards/Y5.png" alt="Y5" height="40"> | 50 (1-2-3) to 100 (6-7-8) |
+| Run, mixed colours | <img src="assets/cards/B3.png" alt="B3" height="40"> <img src="assets/cards/Y4.png" alt="Y4" height="40"> <img src="assets/cards/Y5.png" alt="Y5" height="40"> | 10 (1-2-3) to 60 (6-7-8) |
 
-The final score picks the reward chest: Bronze below 300, Silver from 300,
-Gold from 400. Every decision is a trade-off: take the points on the table now,
-or discard and wait for a better combination that may never come.
+#### Rewards
+
+| Final score | Chest |
+|---|---|
+| below 300 | <img src="assets/chest-bronze.png" alt="Bronze chest" height="24"> Bronze Okey Chest |
+| 300 to 399 | <img src="assets/chest-silver.png" alt="Silver chest" height="24"> Silver Okey Chest |
+| 400 or more | <img src="assets/chest-gold.png" alt="Golden chest" height="24"> Golden Okey Chest |
+
+Every decision is a trade-off: take the points on the table now, or discard
+and wait for a better combination that may never come.
 [docs/RULES.md](docs/RULES.md) has the full rules as modelled.
+
+### Why it is hard
+
+- **Randomness after every move.** A play draws 3 new cards and a discard draws
+  1, out of up to 19 unseen cards. Each decision branches into hundreds of
+  possible tables.
+- **A huge number of positions.** Every card is on the table, in the deck or
+  gone, which gives about 2.2e10 positions (3.7e9 after merging positions that
+  only differ by a colour swap).
+- **The goal changes the answer.** The move that maximises the average score is
+  often not the one that maximises the chance of Gold, so each goal needs its
+  own solution.
+
+Simple rules of thumb, such as always playing the best combination on the
+table, average about 260 points. This project solves the game exactly instead:
+it evaluates every reachable position once (about 45 s on a multi-core CPU),
+which gives the provably best move and an optimal average of 328.6.
 
 ## Optimal play
 
@@ -149,3 +192,11 @@ Details in [docs/SOLVER.md](docs/SOLVER.md) and [docs/BASELINES.md](docs/BASELIN
 ## License
 
 [MIT](LICENSE) (c) [aguunu](https://github.com/aguunu)
+
+### Image credits
+
+The images in [`assets/`](assets) are from Metin2 (c) Webzen / Gameforge,
+taken from the Metin2 wiki ([English](https://en-wiki.metin2.gameforge.com/index.php/Okey_Card_Game),
+[Spanish](https://es-wiki.metin2.gameforge.com/index.php/Juego_de_Cartas_Okey)).
+They are used here only to explain the game and are not covered by the MIT
+license.
