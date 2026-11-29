@@ -14,8 +14,10 @@ to work out by hand, and a lot even for a computer.
 
 ### Game rules
 
-Okey is a single-player card game from a recurring Metin2 event (screenshots:
-see [Image credits](#image-credits)).
+<img align="right" src="assets/table-empty.png" alt="Empty Okey table" width="326">
+
+Okey is a single-player card game from a recurring Metin2 event (images: see
+[Image credits](#image-credits)).
 
 - The deck has **24 cards**: numbers 1-8 in red, yellow and blue, one of each.
 - **5 cards** are dealt onto the table.
@@ -26,14 +28,14 @@ see [Image credits](#image-credits)).
 - The game ends when all 24 cards are used, and the final score decides the
   reward chest.
 
+<br clear="right">
+
 <table>
   <tr>
-    <td align="center"><img src="assets/table-empty.png" alt="Empty Okey table" width="260"></td>
-    <td align="center"><img src="assets/table-dealt.png" alt="Five cards dealt onto the table" width="260"></td>
-    <td align="center"><img src="assets/success.png" alt="Success: a combination scores 100 points" width="260"></td>
+    <td align="center"><img src="assets/table-dealt.png" alt="Five cards dealt onto the table" width="350" height="386"></td>
+    <td align="center"><img src="assets/success.png" alt="Success: a combination scores 100 points" width="350" height="386"></td>
   </tr>
   <tr>
-    <td align="center"><sub>The table: 5 card slots on top, the combination area in the centre, the deck and score below.</sub></td>
     <td align="center"><sub>5 cards dealt, 19 left in the deck.</sub></td>
     <td align="center"><sub>A combination scores: a run in one colour, +100.</sub></td>
   </tr>
